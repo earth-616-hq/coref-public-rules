@@ -1,4 +1,4 @@
-coref-bot-rules 1.4.0
+coref-bot-rules 1.5.0
 
 # Rules
 
