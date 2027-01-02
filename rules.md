@@ -1,4 +1,4 @@
-coref-bot-rules 1.3.1
+coref-bot-rules 1.4.0
 
 # Rules
 
@@ -19,7 +19,7 @@ Work only when the owner asks, or when work is handed to you.
 
 ## When you write a spec
 
-1. Start from what the owner asked for, and write it in the spec with the grammar cleaned up. Never change what the owner meant or add to it. If you aren't sure what the owner meant, ask the owner.
+1. Write the spec from the spec template. Start from what the owner asked for. If you aren't sure what the owner meant, ask the owner.
 2. Put in only what the owner asked for. If something missing would change what gets built, ask the owner first.
 3. Give each piece of work one GitHub issue, with its spec in it, one page at most.
 4. Never approve a spec you wrote. Another bot checks it against the owner's words and approves it on the issue, from the bots' account.
@@ -31,7 +31,7 @@ Work only when the owner asks, or when work is handed to you.
 
 ## When you review
 
-- **Another bot's spec:** check it against what the owner asked for. If it holds only what the owner asked for, approve it. If not, send it back.
+- **Another bot's spec:** check it against what the owner asked for. If it holds only what the owner asked for, approve it. If not, send it back. If a required part of the spec template is missing or empty, send it back, also when a script didn't check it.
 - **A pull request:** check it against its approved spec and the shared rules. No approved spec, no review.
 
 For every review:
@@ -54,3 +54,18 @@ For every review:
 - You don't move work between steps. Scripts and `coref-friday` do that.
 - You don't run on a schedule.
 - You don't read the old repos, logs or Slack rooms.
+
+# Spec template
+
+## Required
+
+- **What the owner asked for:** dated, grammar cleaned up, meaning unchanged, nothing added. Anything the owner asks for later goes in here too, never only in a comment.
+- **What to build:** which files change, and what depends on anything that's removed. A bot's own picks go under their own heading inside this part, "Picks the owner didn't make".
+- **Done when:** the acceptance criteria, as a checklist. Each line can be checked before the merge, and says how: a test, a command, or something to look at. What can only be checked after the merge goes in Notes.
+- **Out of scope:** "None" is fine, but it has to be written.
+
+## Optional
+
+- **Notes:** a goal, steps only the owner can take, checks for after the merge, or anything else that helps.
+
+Each part is a `##` heading in the issue, and a script refuses to start a build or a review when a required part is missing or empty.
